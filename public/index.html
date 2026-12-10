@@ -108,6 +108,17 @@
     </div>
   </section>
 
+  <section class="section section--tint" data-promos="inicio" aria-labelledby="promos-title" hidden>
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Promociones</p>
+        <h2 id="promos-title">Para disfrutar Margarita</h2>
+        <div class="flourish" aria-hidden="true"><span></span></div>
+      </div>
+      <div class="promos" data-lista></div>
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="intro-title">
     <div class="container split">
       <div class="split-media reveal">
@@ -185,6 +196,18 @@
     </div>
   </section>
 
+  <section class="section section--tint" data-agenda aria-labelledby="agenda-title" hidden>
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Agenda</p>
+        <h2 id="agenda-title">Próximamente en Margarita</h2>
+        <div class="flourish" aria-hidden="true"><span></span></div>
+        <p class="lead">Noches especiales en la terraza y la Fonda. Aparta tu lugar por WhatsApp.</p>
+      </div>
+      <div class="agenda" data-lista></div>
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="gal-title">
     <div class="container">
       <div class="section-head reveal">
@@ -239,8 +262,8 @@
       </a>
       <p>Hotel Boutique en San Luis Potosí. Con la mejor terraza y vista.</p>
       <ul class="social">
-        <li><a href="https://www.facebook.com/hotelboutiquemargarita/" target="_blank" rel="noopener" aria-label="Facebook de Margarita Hotel Boutique"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.6V7c0-.8.5-1 .9-1H17V2.1L14.1 2C10.9 2 10 4.3 10 6.4v2.2H7.5V12.5H10V22h4v-9.5h2.9l.4-3.9H14z"/></svg></a></li>
-        <li><a href="https://www.instagram.com/hotelboutiquemargarita/" target="_blank" rel="noopener" aria-label="Instagram @hotelboutiquemargarita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+        <li><a href="https://www.facebook.com/hotelboutiquemargarita/" data-red="facebook" target="_blank" rel="noopener" aria-label="Facebook de Margarita Hotel Boutique"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.6V7c0-.8.5-1 .9-1H17V2.1L14.1 2C10.9 2 10 4.3 10 6.4v2.2H7.5V12.5H10V22h4v-9.5h2.9l.4-3.9H14z"/></svg></a></li>
+        <li><a href="https://www.instagram.com/hotelboutiquemargarita/" data-red="instagram" target="_blank" rel="noopener" aria-label="Instagram @hotelboutiquemargarita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></li>
       </ul>
     </div>
     <div>
@@ -251,19 +274,19 @@
     <div>
       <h2 class="footer-title">Teléfonos</h2>
       <ul class="footer-list">
-        <li>Reservaciones: <a href="tel:+524441391191">444 139 1191</a></li>
-        <li>WhatsApp: <a href="https://wa.me/524441921784" data-wa="Hola, me gustaría recibir información sobre Margarita Hotel Boutique.">444 192 1784</a></li>
-        <li>Teléfono: <a href="tel:+524441005483">444 100 5483</a></li>
-        <li><a href="mailto:hotelboutiqueslp@gmail.com">hotelboutiqueslp@gmail.com</a></li>
+        <li>Reservaciones: <a href="tel:+524441391191" data-contacto="telefono_reservas">444 139 1191</a></li>
+        <li>WhatsApp: <a href="https://wa.me/524441921784" data-wa="Hola, me gustaría recibir información sobre Margarita Hotel Boutique." data-contacto="whatsapp">444 192 1784</a></li>
+        <li>Teléfono: <a href="tel:+524441005483" data-contacto="telefono">444 100 5483</a></li>
+        <li><a href="mailto:hotelboutiqueslp@gmail.com" data-contacto="correo">hotelboutiqueslp@gmail.com</a></li>
       </ul>
     </div>
     <div>
       <h2 class="footer-title">Horario</h2>
       <ul class="footer-list">
-        <li>Atención: todos los días, 9:00 a 19:00</li>
+        <li>Atención: <span data-ajuste="horario_atencion">todos los días, 9:00 a 19:00</span></li>
         <li>Recepción abierta 24 horas</li>
-        <li>Check-in desde las 15:00</li>
-        <li>Check-out hasta las 12:00</li>
+        <li>Check-in desde las <span data-ajuste="checkin">15:00</span></li>
+        <li>Check-out hasta las <span data-ajuste="checkout">12:00</span></li>
       </ul>
     </div>
   </div>

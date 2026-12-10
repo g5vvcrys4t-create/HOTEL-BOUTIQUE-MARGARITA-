@@ -1,10 +1,31 @@
+databases:
+  - name: margarita-hotel-db
+    plan: basic-256mb
+    region: ohio
+    databaseName: margarita
+    user: margarita
+
 services:
   - type: web
     name: margarita-hotel
-    runtime: static
-    buildCommand: ""
-    staticPublishPath: .
-    headers:
-      - path: /*
-        name: X-Content-Type-Options
-        value: nosniff
+    runtime: node
+    plan: starter
+    region: ohio
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: margarita-hotel-db
+          property: connectionString
+      - key: DATABASE_SSL
+        value: "false"
+      - key: ADMIN_USER
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true

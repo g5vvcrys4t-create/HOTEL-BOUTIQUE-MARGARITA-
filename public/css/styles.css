@@ -73,14 +73,6 @@ address { font-style: normal; }
 }
 .skip-link:focus { top: 1rem; }
 
-.pending {
-  display: inline-block;
-  background: #fff3cd; color: #6b4e00;
-  border: 1px dashed #c9a227; border-radius: 4px;
-  padding: 0 .4rem;
-  font: 700 .72rem/1.7 var(--font-sans);
-  letter-spacing: .04em; vertical-align: middle;
-}
 
 .section { padding: clamp(4rem, 10vw, 7rem) 0; }
 .section--tint { background: var(--hueso-2); }
@@ -352,6 +344,9 @@ address { font-style: normal; }
 .price strong { font-size: 1.7rem; color: var(--vino); }
 .price small { font-family: var(--font-sans); font-size: .8rem; color: var(--tinta-suave); }
 .room-card .card-body > .btn { align-self: stretch; }
+.price s { font-size: 1rem; color: var(--tinta-suave); margin-right: .15rem; }
+.price--consulta { font-style: italic; color: var(--tinta-suave) !important; }
+.badge--foto { position: absolute; top: .8rem; left: .8rem; z-index: 1; }
 
 .hours-card {
   background: #fff; border-radius: var(--radius); padding: 1.75rem 1.5rem; text-align: center;
@@ -402,6 +397,34 @@ address { font-style: normal; }
 .package--featured { outline: 2px solid var(--oro); outline-offset: -2px; }
 .badge { font: 700 .7rem/1 var(--font-sans); letter-spacing: .16em; text-transform: uppercase; background: var(--oro); color: var(--tinta); padding: .45rem .8rem; border-radius: 999px; }
 
+.promos, .agenda {
+  display: grid; gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 380px)); justify-content: center;
+}
+.promo .card-body > .badge { align-self: flex-start; }
+.promo-meta { font-size: .88rem; }
+.promo-meta strong { color: var(--vino); letter-spacing: .06em; }
+.evento-cabeza { display: flex; align-items: center; gap: .9rem; }
+.evento-fecha {
+  flex: none; display: grid; place-items: center; align-content: center; gap: .2rem;
+  width: 58px; height: 62px; border-radius: var(--radius-sm);
+  background: var(--vino); color: #fff;
+  font: 700 .68rem/1 var(--font-sans); letter-spacing: .12em; text-transform: uppercase;
+}
+.evento-fecha strong { font: 600 1.85rem/.9 var(--font-serif); letter-spacing: 0; font-variant-numeric: lining-nums; }
+
+.aviso-portada {
+  display: inline-flex; align-items: center; gap: .5rem; margin: 0 0 1.4rem;
+  padding: .5rem 1rem; border-radius: 999px;
+  background: var(--oro); color: var(--tinta);
+  font: 700 .82rem/1.3 var(--font-sans); letter-spacing: .03em; text-decoration: none;
+}
+.aviso-portada::before {
+  content: ""; flex: none; width: 14px; height: 14px; background: currentColor;
+  -webkit-mask: var(--daisy) center / contain no-repeat; mask: var(--daisy) center / contain no-repeat;
+}
+a.aviso-portada:hover { background: var(--oro-claro); }
+
 .form {
   display: grid; gap: 1.1rem;
   background: #fff; color: var(--tinta);
@@ -421,6 +444,23 @@ address { font-style: normal; }
 .req { color: var(--vino); }
 .form-note { font-size: .85rem; color: var(--tinta-suave); margin: 0; }
 .form-status { font-weight: 700; color: var(--wa); margin: 0; min-height: 1.5em; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.modal {
+  width: min(100% - 1.5rem, 620px); max-height: calc(100dvh - 1.5rem);
+  padding: 0; border: 0; border-radius: var(--radius);
+  background: transparent; color: var(--tinta); overflow: auto;
+}
+.modal::backdrop { background: rgba(28, 18, 16, .6); }
+.modal-form { box-shadow: none; }
+.modal-cabeza { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.modal-cabeza h2 { margin: 0; font-size: clamp(1.7rem, 5vw, 2.2rem); }
+.modal-cerrar {
+  flex: none; display: grid; place-items: center; width: 44px; height: 44px;
+  border: 0; border-radius: 50%; background: var(--hueso-2); color: var(--tinta); cursor: pointer;
+}
+.modal-cerrar svg { width: 20px; height: 20px; }
+body:has(.modal[open]) { overflow: hidden; }
 
 .contact-list { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; gap: 1.2rem; }
 .contact-list li { display: flex; gap: .9rem; align-items: flex-start; }
@@ -480,3 +520,6 @@ body.no-scroll .wa-float { display: none; }
   .hero-content > * { animation: none; }
   .media img, .btn, .wa-float { transition: none; }
 }
+
+.no-encontrada { min-height: 100svh; display: grid; place-items: center; }
+.no-encontrada .logo { margin-bottom: 2.5rem; }

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#6e2638">
+  <title>Administración | Margarita Hotel Boutique &amp; Fonda</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Mulish:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<section class="login" id="login" hidden>
+  <form class="login-card" id="form-login">
+    <span class="marca" aria-hidden="true"></span>
+    <h1>Margarita</h1>
+    <p class="login-sub">Panel de administración</p>
+    <label class="campo">
+      <span>Usuario</span>
+      <input name="usuario" autocomplete="username" required>
+    </label>
+    <label class="campo">
+      <span>Contraseña</span>
+      <input name="password" type="password" autocomplete="current-password" required>
+    </label>
+    <p class="error" id="login-error" role="alert"></p>
+    <button class="boton boton--primario boton--bloque" type="submit">Entrar</button>
+  </form>
+</section>
+
+<div class="app" id="app" hidden>
+  <header class="barra">
+    <button class="icono menu-boton" type="button" id="abrir-menu" aria-label="Abrir menú" aria-controls="menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <span class="barra-titulo" id="barra-titulo">Resumen</span>
+    <a class="icono" href="/" target="_blank" rel="noopener" aria-label="Ver el sitio">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+    </a>
+  </header>
+
+  <nav class="menu" id="menu" aria-label="Secciones">
+    <div class="menu-marca">
+      <span class="marca" aria-hidden="true"></span>
+      <span>Margarita<small>Administración</small></span>
+    </div>
+    <ul>
+      <li><a href="#resumen" data-vista="resumen">Resumen</a></li>
+      <li><a href="#solicitudes" data-vista="solicitudes">Solicitudes <span class="contador" id="contador-nuevas" hidden></span></a></li>
+      <li class="menu-grupo">Hotel</li>
+      <li><a href="#habitaciones" data-vista="habitaciones">Habitaciones y precios</a></li>
+      <li><a href="#promociones" data-vista="promociones">Promociones</a></li>
+      <li class="menu-grupo">Eventos</li>
+      <li><a href="#agenda" data-vista="agenda">Agenda de eventos</a></li>
+      <li><a href="#paquetes" data-vista="paquetes">Paquetes</a></li>
+      <li><a href="#espacios" data-vista="espacios">Espacios</a></li>
+      <li class="menu-grupo">Fonda</li>
+      <li><a href="#menu-fonda" data-vista="menu-fonda">Menú</a></li>
+      <li class="menu-grupo">Sitio</li>
+      <li><a href="#fotos" data-vista="fotos">Fotos</a></li>
+      <li><a href="#ajustes" data-vista="ajustes">Datos del hotel</a></li>
+    </ul>
+    <div class="menu-pie">
+      <a class="boton boton--claro boton--bloque" href="/" target="_blank" rel="noopener">Ver el sitio</a>
+      <button class="boton boton--texto boton--bloque" type="button" id="salir">Cerrar sesión</button>
+    </div>
+  </nav>
+  <div class="velo" id="velo" hidden></div>
+
+  <main class="vista" id="vista" tabindex="-1"></main>
+</div>
+
+<dialog class="editor" id="editor" aria-labelledby="editor-titulo">
+  <form method="dialog" class="editor-form" id="editor-form" novalidate>
+    <header class="editor-cabeza">
+      <h2 id="editor-titulo"></h2>
+      <button class="icono" value="cancelar" formnovalidate aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+    <div class="editor-campos" id="editor-campos"></div>
+    <p class="error" id="editor-error" role="alert"></p>
+    <footer class="editor-pie">
+      <button class="boton boton--peligro" type="button" id="editor-borrar" hidden>Eliminar</button>
+      <span class="separador"></span>
+      <button class="boton boton--claro" value="cancelar" formnovalidate>Cancelar</button>
+      <button class="boton boton--primario" type="submit" value="guardar">Guardar</button>
+    </footer>
+  </form>
+</dialog>
+
+<div class="avisos" id="avisos" role="status" aria-live="polite"></div>
+
+<script src="/admin/admin.js"></script>
+</body>
+</html>

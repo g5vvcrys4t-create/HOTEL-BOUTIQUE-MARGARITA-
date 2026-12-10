@@ -89,12 +89,23 @@
   <section class="section section--tint" aria-label="Información de la estancia">
     <div class="container">
       <div class="info-strip reveal">
-        <div class="info-item"><strong>15:00</strong>Check-in</div>
-        <div class="info-item"><strong>12:00</strong>Check-out</div>
+        <div class="info-item"><strong data-ajuste="checkin">15:00</strong>Check-in</div>
+        <div class="info-item"><strong data-ajuste="checkout">12:00</strong>Check-out</div>
         <div class="info-item"><strong>Gratis</strong>Estacionamiento</div>
         <div class="info-item"><strong>Elevador</strong>a todos los pisos</div>
         <div class="info-item"><strong>Sin</strong>mascotas</div>
       </div>
+    </div>
+  </section>
+
+  <section class="section" data-promos="habitaciones" aria-labelledby="promos-title" hidden>
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Promociones</p>
+        <h2 id="promos-title">Ofertas para tu estancia</h2>
+        <div class="flourish" aria-hidden="true"><span></span></div>
+      </div>
+      <div class="promos" data-lista></div>
     </div>
   </section>
 
@@ -104,13 +115,9 @@
         <p class="eyebrow">Elige tu flor</p>
         <h2 id="lista-title">Nuestras 12 habitaciones</h2>
         <div class="flourish" aria-hidden="true"><span></span></div>
-        <p class="lead">Escríbenos por WhatsApp con tus fechas y te confirmamos disponibilidad y tarifa.</p>
+        <p class="lead">Elige tu habitación, indica tus fechas y te confirmamos disponibilidad por WhatsApp.</p>
       </div>
-      <div class="filters" role="group" aria-label="Filtrar habitaciones por tipo">
-        <button class="chip" data-filtro="todas" aria-pressed="true">Todas</button>
-        <button class="chip" data-filtro="Deluxe" aria-pressed="false">Deluxe · 1 king</button>
-        <button class="chip" data-filtro="Deluxe Doble" aria-pressed="false">Deluxe Doble · 2 queen</button>
-      </div>
+      <div class="filters" id="filtros-habitaciones" role="group" aria-label="Filtrar habitaciones por tipo"></div>
       <div class="grid grid-3" id="lista-habitaciones">
         <noscript><p>Para ver las habitaciones activa JavaScript o escríbenos al WhatsApp 444 192 1784.</p></noscript>
       </div>
@@ -124,11 +131,50 @@
       <blockquote>Despierta en el corazón del Centro Histórico.</blockquote>
       <div class="btn-row btn-row--center">
         <a class="btn btn-wa" href="https://wa.me/524441921784" data-wa="Hola, quiero reservar una habitación. Mis fechas son: "><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg> Reservar por WhatsApp</a>
-        <a class="btn btn-outline" href="tel:+524441391191"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg> 444 139 1191</a>
+        <a class="btn btn-outline" href="tel:+524441391191" data-contacto="telefono_reservas"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg> 444 139 1191</a>
       </div>
     </div>
   </section>
 </main>
+
+<dialog class="modal" id="dialogo-reserva" aria-labelledby="reserva-titulo">
+  <form class="form modal-form" id="form-reserva" novalidate>
+    <div class="modal-cabeza field--full">
+      <h2 id="reserva-titulo">Reservar</h2>
+      <button class="modal-cerrar" type="button" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <p class="form-note field--full">Te confirmamos disponibilidad y tarifa por WhatsApp.</p>
+    <div class="field">
+      <label for="r-llegada">Llegada <span class="req" aria-hidden="true">*</span></label>
+      <input id="r-llegada" name="llegada" type="date" required>
+    </div>
+    <div class="field">
+      <label for="r-salida">Salida <span class="req" aria-hidden="true">*</span></label>
+      <input id="r-salida" name="salida" type="date" required>
+    </div>
+    <div class="field">
+      <label for="r-huespedes">Huéspedes <span class="req" aria-hidden="true">*</span></label>
+      <input id="r-huespedes" name="huespedes" type="number" min="1" max="4" value="2" inputmode="numeric" required>
+    </div>
+    <div class="field">
+      <label for="r-telefono">Teléfono <span class="req" aria-hidden="true">*</span></label>
+      <input id="r-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required>
+    </div>
+    <div class="field field--full">
+      <label for="r-nombre">Nombre <span class="req" aria-hidden="true">*</span></label>
+      <input id="r-nombre" name="nombre" type="text" autocomplete="name" required>
+    </div>
+    <div class="field field--full">
+      <label for="r-mensaje">Comentarios</label>
+      <textarea id="r-mensaje" name="mensaje" placeholder="Hora aproximada de llegada, ocasión especial…"></textarea>
+    </div>
+    <div class="hp" aria-hidden="true"><label>Sitio web <input name="sitio_web" tabindex="-1" autocomplete="off"></label></div>
+    <div class="field--full">
+      <button class="btn btn-wa btn-block" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg> Enviar por WhatsApp</button>
+    </div>
+    <p class="form-status field--full" id="reserva-status" role="status" aria-live="polite"></p>
+  </form>
+</dialog>
 
 <footer class="site-footer">
   <div class="container footer-grid">
@@ -139,8 +185,8 @@
       </a>
       <p>Hotel Boutique en San Luis Potosí. Con la mejor terraza y vista.</p>
       <ul class="social">
-        <li><a href="https://www.facebook.com/hotelboutiquemargarita/" target="_blank" rel="noopener" aria-label="Facebook de Margarita Hotel Boutique"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.6V7c0-.8.5-1 .9-1H17V2.1L14.1 2C10.9 2 10 4.3 10 6.4v2.2H7.5V12.5H10V22h4v-9.5h2.9l.4-3.9H14z"/></svg></a></li>
-        <li><a href="https://www.instagram.com/hotelboutiquemargarita/" target="_blank" rel="noopener" aria-label="Instagram @hotelboutiquemargarita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+        <li><a href="https://www.facebook.com/hotelboutiquemargarita/" data-red="facebook" target="_blank" rel="noopener" aria-label="Facebook de Margarita Hotel Boutique"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.6V7c0-.8.5-1 .9-1H17V2.1L14.1 2C10.9 2 10 4.3 10 6.4v2.2H7.5V12.5H10V22h4v-9.5h2.9l.4-3.9H14z"/></svg></a></li>
+        <li><a href="https://www.instagram.com/hotelboutiquemargarita/" data-red="instagram" target="_blank" rel="noopener" aria-label="Instagram @hotelboutiquemargarita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></li>
       </ul>
     </div>
     <div>
@@ -151,19 +197,19 @@
     <div>
       <h2 class="footer-title">Teléfonos</h2>
       <ul class="footer-list">
-        <li>Reservaciones: <a href="tel:+524441391191">444 139 1191</a></li>
-        <li>WhatsApp: <a href="https://wa.me/524441921784" data-wa="Hola, me gustaría recibir información sobre Margarita Hotel Boutique.">444 192 1784</a></li>
-        <li>Teléfono: <a href="tel:+524441005483">444 100 5483</a></li>
-        <li><a href="mailto:hotelboutiqueslp@gmail.com">hotelboutiqueslp@gmail.com</a></li>
+        <li>Reservaciones: <a href="tel:+524441391191" data-contacto="telefono_reservas">444 139 1191</a></li>
+        <li>WhatsApp: <a href="https://wa.me/524441921784" data-wa="Hola, me gustaría recibir información sobre Margarita Hotel Boutique." data-contacto="whatsapp">444 192 1784</a></li>
+        <li>Teléfono: <a href="tel:+524441005483" data-contacto="telefono">444 100 5483</a></li>
+        <li><a href="mailto:hotelboutiqueslp@gmail.com" data-contacto="correo">hotelboutiqueslp@gmail.com</a></li>
       </ul>
     </div>
     <div>
       <h2 class="footer-title">Horario</h2>
       <ul class="footer-list">
-        <li>Atención: todos los días, 9:00 a 19:00</li>
+        <li>Atención: <span data-ajuste="horario_atencion">todos los días, 9:00 a 19:00</span></li>
         <li>Recepción abierta 24 horas</li>
-        <li>Check-in desde las 15:00</li>
-        <li>Check-out hasta las 12:00</li>
+        <li>Check-in desde las <span data-ajuste="checkin">15:00</span></li>
+        <li>Check-out hasta las <span data-ajuste="checkout">12:00</span></li>
       </ul>
     </div>
   </div>

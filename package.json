@@ -1,13 +1,25 @@
 {
   "name": "margarita-hotel",
   "version": "1.0.0",
-  "description": "Sitio web de Margarita Hotel Boutique & Fonda (San Luis Potosí)",
-  "type": "module",
   "private": true,
+  "type": "module",
+  "main": "server.js",
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=22.9.0"
   },
   "scripts": {
-    "dev": "node dev-server.js"
+    "dev": "node --env-file-if-exists=.env --watch server.js",
+    "start": "node --env-file-if-exists=.env server.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^9.0.0",
+    "multer": "^2.5.0",
+    "pg": "^8.23.1",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3"
   }
 }

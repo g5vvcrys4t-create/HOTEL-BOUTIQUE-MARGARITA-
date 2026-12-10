@@ -88,44 +88,7 @@
         <h2 id="espacios-title">Un jardín de lugares para celebrar</h2>
         <div class="flourish" aria-hidden="true"><span></span></div>
       </div>
-      <div class="grid grid-2">
-        <article class="card reveal">
-          <figure class="media" data-file="img/espacio-terraza-alcatraz.jpg"><img src="img/espacio-terraza-alcatraz.jpg" alt="Terraza Alcatraz montada para una ceremonia al aire libre" loading="lazy"></figure>
-          <div class="card-body">
-            <h3>Terraza Alcatraz</h3>
-            <p>Nuestra azotea, con vista a las cúpulas del Centro Histórico. Ideal para ceremonias y recepciones al aire libre al atardecer.</p>
-            <p class="capacity">Capacidad: <span class="pending">PENDIENTE</span> personas</p>
-            <ul class="tags"><li>Ceremonias</li><li>Recepciones</li><li>Cócteles</li><li>Cenas al atardecer</li></ul>
-          </div>
-        </article>
-        <article class="card reveal">
-          <figure class="media" data-file="img/espacio-salon-lirio.jpg"><img src="img/espacio-salon-lirio.jpg" alt="Salón Lirio montado con mesas para banquete" loading="lazy"></figure>
-          <div class="card-body">
-            <h3>Salón Lirio</h3>
-            <p>Salón de eventos interior, protegido del clima y con ambiente colonial, para banquetes, conferencias y fiestas.</p>
-            <p class="capacity">Capacidad: <span class="pending">PENDIENTE</span> personas</p>
-            <ul class="tags"><li>Banquetes</li><li>Fiestas</li><li>Comidas de empresa</li></ul>
-          </div>
-        </article>
-        <article class="card reveal">
-          <figure class="media" data-file="img/espacio-fonda-margarita.jpg"><img src="img/espacio-fonda-margarita.jpg" alt="Comedor y bar de la Fonda Margarita preparados para una recepción" loading="lazy"></figure>
-          <div class="card-body">
-            <h3>Fonda Margarita</h3>
-            <p>Nuestro comedor y bar, para banquetes y recepciones con la sazón de la casa y coctelería.</p>
-            <p class="capacity">Capacidad: <span class="pending">PENDIENTE</span> personas</p>
-            <ul class="tags"><li>Banquetes</li><li>Recepciones</li><li>Cenas privadas</li></ul>
-          </div>
-        </article>
-        <article class="card reveal">
-          <figure class="media" data-file="img/espacio-habitaciones-novia.jpg"><img src="img/espacio-habitaciones-novia.jpg" alt="Vestido de novia colgado en una habitación del hotel" loading="lazy"></figure>
-          <div class="card-body">
-            <h3>Habitaciones</h3>
-            <p>Para el arreglo de la novia y el cortejo, y para la noche de bodas en el mismo lugar. Tus invitados también pueden hospedarse.</p>
-            <p class="capacity">12 habitaciones · <strong>hasta 24 huéspedes</strong></p>
-            <ul class="tags"><li>Arreglo de novia</li><li>Noche de bodas</li><li>Invitados</li></ul>
-          </div>
-        </article>
-      </div>
+      <div class="grid grid-2" id="lista-espacios"></div>
     </div>
   </section>
 
@@ -152,53 +115,32 @@
         <p class="eyebrow">Paquetes</p>
         <h2 id="paquetes-title">Elige cómo celebrar</h2>
         <div class="flourish" aria-hidden="true"><span></span></div>
-        <p class="lead">Paquetes de ejemplo. Los armamos a tu medida: cuéntanos tu idea y te enviamos una cotización.</p>
+        <p class="lead">Los armamos a tu medida: cuéntanos tu idea y te enviamos una cotización.</p>
       </div>
-      <div class="grid grid-3">
-        <article class="card package reveal">
-          <div class="card-body">
-            <p class="eyebrow eyebrow--flush">Hasta <span class="pending">PENDIENTE</span> invitados</p>
-            <h3>Íntimo</h3>
-            <p class="price">desde <strong>$</strong><span class="pending">PENDIENTE</span></p>
-            <ul class="daisy-list">
-              <li>Ceremonia en la Terraza Alcatraz</li>
-              <li>Cena de tres tiempos</li>
-              <li>Brindis</li>
-              <li>Noche de bodas</li>
-            </ul>
-            <a class="btn btn-primary" href="#cotizar" data-paquete="Íntimo">Cotizar este paquete</a>
-          </div>
-        </article>
-        <article class="card package package--featured reveal">
-          <div class="card-body">
-            <span class="badge">El más elegido</span>
-            <p class="eyebrow eyebrow--flush">Hasta <span class="pending">PENDIENTE</span> invitados</p>
-            <h3>Clásico</h3>
-            <p class="price">desde <strong>$</strong><span class="pending">PENDIENTE</span></p>
-            <ul class="daisy-list">
-              <li>Ceremonia y cóctel en la terraza</li>
-              <li>Recepción en el Salón Lirio</li>
-              <li>Banquete de la Fonda Margarita</li>
-              <li>Habitación para el arreglo y la noche de bodas</li>
-            </ul>
-            <a class="btn btn-primary" href="#cotizar" data-paquete="Clásico">Cotizar este paquete</a>
-          </div>
-        </article>
-        <article class="card package reveal">
-          <div class="card-body">
-            <p class="eyebrow eyebrow--flush">Hasta <span class="pending">PENDIENTE</span> invitados</p>
-            <h3>Gran celebración</h3>
-            <p class="price">desde <strong>$</strong><span class="pending">PENDIENTE</span></p>
-            <ul class="daisy-list">
-              <li>Todos los espacios del hotel</li>
-              <li>Banquete y barra libre</li>
-              <li>Música en vivo</li>
-              <li>Habitaciones para la familia</li>
-            </ul>
-            <a class="btn btn-primary" href="#cotizar" data-paquete="Gran celebración">Cotizar este paquete</a>
-          </div>
-        </article>
+      <div class="grid grid-3" id="lista-paquetes"></div>
+    </div>
+  </section>
+
+  <section class="section" data-promos="eventos" aria-labelledby="promos-title" hidden>
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Promociones</p>
+        <h2 id="promos-title">Para celebrar esta temporada</h2>
+        <div class="flourish" aria-hidden="true"><span></span></div>
       </div>
+      <div class="promos" data-lista></div>
+    </div>
+  </section>
+
+  <section class="section section--tint" data-agenda aria-labelledby="agenda-title" hidden>
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Agenda</p>
+        <h2 id="agenda-title">Próximamente en Margarita</h2>
+        <div class="flourish" aria-hidden="true"><span></span></div>
+        <p class="lead">Noches especiales en la terraza y la Fonda. Aparta tu lugar por WhatsApp.</p>
+      </div>
+      <div class="agenda" data-lista></div>
     </div>
   </section>
 
@@ -262,7 +204,7 @@
         </div>
         <div class="field">
           <label for="f-espacio">Espacio de interés</label>
-          <select id="f-espacio" name="espacio">
+          <select id="f-espacio" name="espacio" data-extra="Varios espacios">
             <option value="">Aún no lo sé</option>
             <option>Terraza Alcatraz</option>
             <option>Salón Lirio</option>
@@ -279,6 +221,7 @@
             <option>Gran celebración</option>
           </select>
         </div>
+        <div class="hp" aria-hidden="true"><label>Sitio web <input name="sitio_web" tabindex="-1" autocomplete="off"></label></div>
         <div class="field field--full">
           <label for="f-mensaje">Mensaje</label>
           <textarea id="f-mensaje" name="mensaje" placeholder="Cuéntanos tu idea, horario, si necesitas habitaciones…"></textarea>
@@ -302,8 +245,8 @@
       </a>
       <p>Hotel Boutique en San Luis Potosí. Con la mejor terraza y vista.</p>
       <ul class="social">
-        <li><a href="https://www.facebook.com/hotelboutiquemargarita/" target="_blank" rel="noopener" aria-label="Facebook de Margarita Hotel Boutique"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.6V7c0-.8.5-1 .9-1H17V2.1L14.1 2C10.9 2 10 4.3 10 6.4v2.2H7.5V12.5H10V22h4v-9.5h2.9l.4-3.9H14z"/></svg></a></li>
-        <li><a href="https://www.instagram.com/hotelboutiquemargarita/" target="_blank" rel="noopener" aria-label="Instagram @hotelboutiquemargarita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+        <li><a href="https://www.facebook.com/hotelboutiquemargarita/" data-red="facebook" target="_blank" rel="noopener" aria-label="Facebook de Margarita Hotel Boutique"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.6V7c0-.8.5-1 .9-1H17V2.1L14.1 2C10.9 2 10 4.3 10 6.4v2.2H7.5V12.5H10V22h4v-9.5h2.9l.4-3.9H14z"/></svg></a></li>
+        <li><a href="https://www.instagram.com/hotelboutiquemargarita/" data-red="instagram" target="_blank" rel="noopener" aria-label="Instagram @hotelboutiquemargarita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></li>
       </ul>
     </div>
     <div>
@@ -314,19 +257,19 @@
     <div>
       <h2 class="footer-title">Teléfonos</h2>
       <ul class="footer-list">
-        <li>Reservaciones: <a href="tel:+524441391191">444 139 1191</a></li>
-        <li>WhatsApp: <a href="https://wa.me/524441921784" data-wa="Hola, me gustaría recibir información sobre Margarita Hotel Boutique.">444 192 1784</a></li>
-        <li>Teléfono: <a href="tel:+524441005483">444 100 5483</a></li>
-        <li><a href="mailto:hotelboutiqueslp@gmail.com">hotelboutiqueslp@gmail.com</a></li>
+        <li>Reservaciones: <a href="tel:+524441391191" data-contacto="telefono_reservas">444 139 1191</a></li>
+        <li>WhatsApp: <a href="https://wa.me/524441921784" data-wa="Hola, me gustaría recibir información sobre Margarita Hotel Boutique." data-contacto="whatsapp">444 192 1784</a></li>
+        <li>Teléfono: <a href="tel:+524441005483" data-contacto="telefono">444 100 5483</a></li>
+        <li><a href="mailto:hotelboutiqueslp@gmail.com" data-contacto="correo">hotelboutiqueslp@gmail.com</a></li>
       </ul>
     </div>
     <div>
       <h2 class="footer-title">Horario</h2>
       <ul class="footer-list">
-        <li>Atención: todos los días, 9:00 a 19:00</li>
+        <li>Atención: <span data-ajuste="horario_atencion">todos los días, 9:00 a 19:00</span></li>
         <li>Recepción abierta 24 horas</li>
-        <li>Check-in desde las 15:00</li>
-        <li>Check-out hasta las 12:00</li>
+        <li>Check-in desde las <span data-ajuste="checkin">15:00</span></li>
+        <li>Check-out hasta las <span data-ajuste="checkout">12:00</span></li>
       </ul>
     </div>
   </div>
