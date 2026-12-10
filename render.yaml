@@ -1,10 +1,3 @@
-databases:
-  - name: margarita-hotel-db
-    plan: basic-256mb
-    region: ohio
-    databaseName: margarita
-    user: margarita
-
 services:
   - type: web
     name: margarita-hotel
@@ -18,11 +11,9 @@ services:
       - key: NODE_ENV
         value: production
       - key: DATABASE_URL
-        fromDatabase:
-          name: margarita-hotel-db
-          property: connectionString
+        sync: false
       - key: DATABASE_SSL
-        value: "false"
+        value: "true"
       - key: ADMIN_USER
         value: admin
       - key: ADMIN_PASSWORD
